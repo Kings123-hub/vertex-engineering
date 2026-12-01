@@ -575,3 +575,12 @@ h1,h2,h3,h4{color:var(--p900)}
 .hero .ridge{height:44px}
 @media (max-width:700px){.slides{height:min(86svh,calc(100vw*1.4));aspect-ratio:auto}.poster{object-fit:cover;aspect-ratio:auto}}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.svc,.xcard,.ind{animation:rise backwards;animation-timeline:view();animation-range:entry 0% entry 35%}@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}}}
+
+/* Button text is always white on purple */
+.btn,.btn:hover,.btn:focus,.btn:visited,.btn-light,.btn-light:hover,.btn-light:focus{color:#fff}
+.btn-light{background:var(--grad);border:2px solid rgba(255,255,255,.4)}
+.btn-light:hover{background:linear-gradient(135deg,#3E2589,#5530B0);border-color:rgba(255,255,255,.7)}
+.btn[style*="transparent"]{border-color:var(--p500)}
+.btn[style*="transparent"]:hover{background:var(--grad)!important;color:#fff!important}
+/* Floating phone and WhatsApp icons removed */
+.fab-wa,.fab-call,.float-wa,.float-call,.wa-float,.call-float,.whatsapp-float,.phone-float,.contact-fab,.fab-contact{display:none!important}
