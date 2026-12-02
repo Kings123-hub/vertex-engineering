@@ -585,9 +585,12 @@ h1,h2,h3,h4{color:var(--p900)}
 /* Floating phone and WhatsApp icons removed */
 .fab-wa,.fab-call,.float-wa,.float-call,.wa-float,.call-float,.whatsapp-float,.phone-float,.contact-fab,.fab-contact{display:none!important}
 
-/* Hero video: show the whole video, nothing covered at the bottom */
-.hero .ridge{display:none}
-.hero{border-bottom:4px solid var(--p400)}
+/* Hero video: mountain-ridge edge sits in its own band, so the whole video stays visible */
+:root{--band:56px}
+.hero{border-bottom:0}
+.slides{height:calc(clamp(520px,76vh,780px) + var(--band))}
+.poster-link{align-items:flex-start;background:#1B0F3B}
+.poster{height:calc(100% - var(--band));object-fit:contain}
+.hero .ridge{display:block;height:var(--band);bottom:-1px}
 .hero-controls{top:14px;bottom:auto}
-@media (max-width:700px){.slides{height:auto;aspect-ratio:3/4}.poster{width:100%;height:100%;object-fit:contain;background:#1B0F3B}}
-.hero .slide-copy,.hero .ridge{display:none}
+@media (max-width:700px){.slides{height:calc(133.34vw + var(--band));aspect-ratio:auto}.poster{width:100%;background:#1B0F3B}}
