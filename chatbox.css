@@ -1,0 +1,63 @@
+/* Vertex Engineering — contact chat box. Uses the site's purple palette. */
+.vx-chat,.vx-chat *{box-sizing:border-box}
+.vx-chat{--vx-purple:#6839C1;--vx-deep:#4A2D9C;--vx-ink:#2B1B5A;--vx-mist:#F3EDFF;--vx-line:#DCCFF7;--vx-muted:#5D5278;
+  position:fixed;right:max(1.1rem,env(safe-area-inset-right));bottom:max(1.1rem,env(safe-area-inset-bottom));z-index:150;font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#35294F}
+.vx-launch{display:flex;align-items:center;gap:.6rem;border:0;cursor:pointer;color:#fff;font:700 1rem/1 inherit;padding:.95rem 1.3rem .95rem 1.1rem;border-radius:999px;
+  background:linear-gradient(135deg,#7B4FC6,#4A2D9C);box-shadow:0 16px 34px -12px rgba(75,45,156,.75);transition:transform .18s,box-shadow .18s}
+.vx-launch:hover{transform:translateY(-2px);box-shadow:0 20px 38px -12px rgba(75,45,156,.85)}
+.vx-launch svg{width:24px;height:24px;flex:none}
+.vx-launch .vx-dot{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#2FBF71;border:2px solid #fff}
+.vx-launch{position:relative}
+.vx-chat.open .vx-launch{display:none}
+
+.vx-panel{display:none;flex-direction:column;width:min(390px,calc(100vw - 2rem));max-height:min(680px,calc(100dvh - 2rem));background:#fff;border-radius:20px;overflow:hidden;
+  box-shadow:0 30px 70px -20px rgba(43,27,90,.55),0 0 0 1px rgba(104,57,193,.12);transform-origin:bottom right}
+.vx-chat.open .vx-panel{display:flex;animation:vxIn .22s ease-out}
+@keyframes vxIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+
+.vx-head{display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem;color:#fff;background:linear-gradient(135deg,#7B4FC6,#4A2D9C)}
+.vx-av{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.vx-av svg{width:24px;height:22px}
+.vx-head b{display:block;font:700 1.12rem/1.15 "Barlow Semi Condensed",system-ui,sans-serif;letter-spacing:.01em}
+.vx-head small{display:flex;align-items:center;gap:.4rem;font-size:.82rem;opacity:.92}
+.vx-head small::before{content:"";width:8px;height:8px;border-radius:50%;background:#5BE49B}
+.vx-x{margin-left:auto;flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:grid;place-items:center}
+.vx-x:hover{background:rgba(255,255,255,.3)}
+.vx-x svg{width:18px;height:18px}
+
+.vx-body{flex:1;overflow-y:auto;padding:1rem 1.1rem 1.1rem;background:#FAF8FF;overscroll-behavior:contain}
+.vx-msg{max-width:88%;padding:.7rem .95rem;border-radius:16px;font-size:.98rem;line-height:1.45;margin:0 0 .6rem;max-width:88%}
+.vx-bot{background:#fff;border:1px solid var(--vx-line);border-top-left-radius:4px}
+.vx-me{margin-left:auto;background:linear-gradient(135deg,#7B4FC6,#5A32B0);color:#fff;border-top-right-radius:4px;white-space:pre-wrap;word-break:break-word}
+.vx-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 .9rem}
+.vx-chip{border:1.5px solid var(--vx-purple);background:#fff;color:var(--vx-purple);font:600 .88rem/1 inherit;padding:.5rem .8rem;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.vx-chip:hover,.vx-chip[aria-pressed="true"]{background:var(--vx-purple);color:#fff}
+
+.vx-form{display:grid;gap:.6rem;margin:0}
+.vx-form label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vx-muted)}
+.vx-form input,.vx-form textarea{width:100%;font:inherit;font-size:1rem;color:#2B1B5A;background:#fff;border:1.5px solid var(--vx-line);border-radius:12px;padding:.7rem .85rem;margin-top:.25rem}
+.vx-form textarea{min-height:104px;resize:vertical}
+.vx-form input:focus,.vx-form textarea:focus{outline:0;border-color:var(--vx-purple);box-shadow:0 0 0 3px rgba(104,57,193,.18)}
+.vx-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.vx-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.vx-send{display:flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;color:#fff;font:700 1rem/1 inherit;padding:.9rem 1rem;border-radius:12px;
+  background:linear-gradient(135deg,#7B4FC6,#5A32B0);box-shadow:0 10px 22px -12px rgba(75,45,156,.8)}
+.vx-send:hover{filter:brightness(1.08)}
+.vx-send[disabled]{opacity:.65;cursor:progress}
+.vx-send svg{width:18px;height:18px}
+.vx-err{color:#B3261E;font-size:.9rem;margin:0}
+
+.vx-alt{padding:.8rem 1.1rem 1rem;background:#fff;border-top:1px solid var(--vx-line);font-size:.86rem;color:var(--vx-muted)}
+.vx-alt p{margin:0 0 .35rem}
+.vx-alt a{display:flex;align-items:center;gap:.5rem;color:var(--vx-deep);font-weight:600;text-decoration:none;padding:.2rem 0;word-break:break-all}
+.vx-alt a:hover{color:var(--vx-purple);text-decoration:underline}
+.vx-alt svg{width:16px;height:16px;flex:none}
+
+@media (max-width:520px){
+  .vx-chat{right:.7rem;bottom:.7rem}
+  .vx-chat.open{left:.7rem}
+  .vx-panel{width:100%;max-height:calc(100dvh - 1.4rem)}
+  .vx-launch span{display:none}.vx-launch{padding:1rem}
+}
+@media (prefers-reduced-motion:reduce){.vx-chat.open .vx-panel{animation:none}.vx-launch{transition:none}}
+@media print{.vx-chat{display:none}}

@@ -594,3 +594,6 @@ h1,h2,h3,h4{color:var(--p900)}
 .hero .ridge{display:block;height:var(--band);bottom:-1px}
 .hero-controls{top:14px;bottom:auto}
 @media (max-width:700px){.slides{height:calc(133.34vw + var(--band));aspect-ratio:auto}.poster{width:100%;background:#1B0F3B}}
+
+/* Footer email links */
+.foot-contact a{word-break:break-all}
